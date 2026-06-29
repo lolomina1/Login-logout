@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Firebase App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Firebase v10 Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div id="app-container" class="app-container">
+        <!-- Login View -->
+        <div id="login-view" class="view active">
+            <div class="glass-card login-card">
+                <div class="logo-container">
+                    <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="auth-toggle">
+                    <button type="button" id="tab-login" class="tab-btn active">Sign In</button>
+                    <button type="button" id="tab-signup" class="tab-btn">Sign Up</button>
+                </div>
+                
+                <form id="auth-form" class="auth-form">
+                    <div id="signup-fields" class="hidden">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="auth-name" placeholder="John Doe">
+                        </div>
+                        <div class="form-group" style="display: flex; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <label>Age</label>
+                                <input type="number" id="auth-age" placeholder="18" class="w-full">
+                            </div>
+                            <div style="flex: 2;">
+                                <label>School Year</label>
+                                <input type="text" id="auth-year" placeholder="e.g. 2nd Year" class="w-full">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Course</label>
+                            <input type="text" id="auth-course" placeholder="e.g. BS Computer Science">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="auth-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="auth-password" required placeholder="••••••••">
+                    </div>
+                    <div id="auth-error" class="error-msg hidden"></div>
+                    <button type="submit" id="auth-submit-btn" class="btn primary-btn w-full">Sign In</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <nav class="navbar glass-panel">
+                <div class="nav-brand">
+                    <svg class="nav-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>AppBoard</span>
+                </div>
+                <div class="user-profile">
+                    <img id="user-avatar" src="" alt="User Avatar" class="avatar">
+                    <span id="user-name" class="user-name">User</span>
+                    <button id="logout-btn" class="btn secondary-btn small-btn">Sign Out</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-content">
+                <div class="glass-card main-card">
+                    <h2>Your Data Vault</h2>
+                    <p class="subtitle">Save secure notes directly to Firestore.</p>
+
+                    <form id="data-form" class="data-form">
+                        <div class="input-group">
+                            <input type="text" id="note-input" placeholder="Type a new note here..." required autocomplete="off">
+                            <button type="submit" class="btn primary-btn">Save Note</button>
+                        </div>
+                    </form>
+
+                    <div class="data-list-container">
+                        <h3>Recent Notes</h3>
+                        <div id="loading-indicator" class="loading hidden">Loading your notes...</div>
+                        <ul id="notes-list" class="notes-list">
+                            <!-- Notes will be injected here via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
